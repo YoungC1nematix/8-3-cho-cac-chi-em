@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>8/3 Checker</title>
+
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+<style>
+
+*{
+box-sizing:border-box;
+margin:0;
+padding:0;
+font-family: Arial, Helvetica, sans-serif;
+}
+
+body{
+background-image:url("https://images.unsplash.com/photo-1525310072745-f49212b5ac6d");
+background-size:cover;
+background-position:center;
+background-attachment:fixed;
+color:white;
+display:flex;
+align-items:center;
+justify-content:center;
+min-height:100vh;
+padding:20px;
+overflow:hidden;
+}
+
+/* overlay */
+body::before{
+content:"";
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.35);
+z-index:-1;
+}
+
+/* container */
+
+.container{
+background:rgba(0,0,0,0.55);
+padding:35px;
+border-radius:16px;
+width:100%;
+max-width:420px;
+text-align:center;
+backdrop-filter: blur(6px);
+}
+
+h1{
+margin-bottom:20px;
+font-size:28px;
+}
+
+label{
+display:block;
+margin-top:15px;
+margin-bottom:6px;
+font-size:16px;
+}
+
+select,button{
+width:100%;
+padding:12px;
+font-size:16px;
+border-radius:10px;
+border:none;
+margin-top:5px;
+}
+
+select{
+background:white;
+color:black;
+}
+
+button{
+margin-top:20px;
+background:#ff4d8d;
+color:white;
+cursor:pointer;
+transition:0.3s;
+}
+
+button:hover{
+background:#ff2b6a;
+}
+
+#result{
+margin-top:25px;
+font-size:20px;
+font-weight:bold;
+color:#ffe6f0;
+line-height:1.4;
+}
+
+/* shake */
+
+.shake{
+animation:shake 0.5s;
+}
+
+@keyframes shake{
+0%{transform:translateX(0)}
+25%{transform:translateX(-5px)}
+50%{transform:translateX(5px)}
+75%{transform:translateX(-5px)}
+100%{transform:translateX(0)}
+}
+
+/* petals */
+
+.petal{
+position:fixed;
+top:-10px;
+width:14px;
+height:14px;
+background:pink;
+border-radius:50%;
+opacity:0.8;
+animation:fall linear infinite;
+}
+
+@keyframes fall{
+0%{transform:translateY(-10px) rotate(0deg);}
+100%{transform:translateY(110vh) rotate(360deg);}
+}
+
+/* responsive */
+
+@media (max-width:480px){
+
+.container{
+padding:25px;
+}
+
+h1{
+font-size:24px;
+}
+
+select,button{
+font-size:15px;
+padding:11px;
+}
+
+#result{
+font-size:18px;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>💐 8/3 by C1nematic💐</h1>
+
+<label>Bạn là:</label>
+
+<select id="gender">
+<option value="girl">Girl</option>
+<option value="boy">Boy</option>
+</select>
+
+<label>Tôi là ai trong mắt bạn:</label>
+
+<select id="person">
+<option>chồng</option>
+<option>người yêu</option>
+<option>mập mờ</option>
+<option>phi công trẻ</option>
+<option>lốp dự phòng</option>
+<option>anh ta</option>
+<option>0 la gi T.T</option>
+</select>
+
+<button onclick="check()">Xem kết quả</button>
+
+<p id="result"></p>
+
+</div>
+
+<script>
+
+/* petals */
+
+function createPetal(){
+
+let petal=document.createElement("div")
+petal.classList.add("petal")
+
+petal.style.left=Math.random()*100+"vw"
+petal.style.animationDuration=(5+Math.random()*5)+"s"
+petal.style.opacity=Math.random()
+
+document.body.appendChild(petal)
+
+setTimeout(()=>{
+petal.remove()
+},10000)
+
+}
+
+setInterval(createPetal,300)
+
+/* fireworks */
+
+function firework(){
+
+confetti({
+particleCount:150,
+spread:120,
+origin:{y:0.6}
+})
+
+}
+
+function randomFireworks(){
+
+for(let i=0;i<5;i++){
+
+setTimeout(()=>{
+
+confetti({
+particleCount:80,
+spread:100,
+origin:{
+x:Math.random(),
+y:Math.random()*0.6
+}
+})
+
+},i*400)
+
+}
+
+}
+
+/* logic */
+
+function check(){
+
+let gender=document.getElementById("gender").value
+let person=document.getElementById("person").value
+let result=document.getElementById("result")
+
+if(gender=="girl"){
+
+if(["chồng","người yêu","mập mờ","phi công trẻ","lốp dự phòng"].includes(person)){
+result.innerText="Chúc bạn ngày 8/3 vui vẻ, xinh đẹp, rạng rỡ & hạnh phúc bên tôi nhé ❤️"
+}
+else{
+result.innerText="Chúc các chị em ngày 8/3 vui vẻ, xinh đẹp, rạng rỡ & hạnh phúc bên người thân 💐"
+}
+
+}
+else{
+
+if(person=="cô ấy"){
+result.innerText="Chúc mừng bạn 😏"
+}
+else{
+result.innerText="Chúc bạn năm sau may mắn hơn 😢"
+}
+
+}
+
+document.body.classList.add("shake")
+
+firework()
+randomFireworks()
+
+setTimeout(()=>{
+document.body.classList.remove("shake")
+},500)
+
+}
+
+</script>
+
+</body>
+</html>
